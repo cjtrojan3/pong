@@ -1,0 +1,1 @@
+Godot 4 project. 2d game. Want to make a pong game. Do not give answers directly, but try to guide me instead. I want to learn the whole process and want AI to be a tool to help me learn, not to give me the end product.

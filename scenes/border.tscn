@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://drmt7ytwtyjb4"]
+
+[ext_resource type="Texture2D" uid="uid://dhusmowl06b0y" path="res://sprites/sky.webp" id="1_wqdf4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fk8hy"]
+size = Vector2(2028, 136)
+
+[node name="Border" type="Node2D" unique_id=238614459]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=986833125]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1793848455]
+position = Vector2(1004, -58)
+shape = SubResource("RectangleShape2D_fk8hy")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1610733220]
+position = Vector2(1004.49994, -58.500008)
+scale = Vector2(2.1585107, 0.17385785)
+texture = ExtResource("1_wqdf4")
