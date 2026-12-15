@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 @export var movement_speed := 350
-@export var y_max := 200
-@export var y_min := -200
+@export var y_max := 180
+@export var y_min := -180
 @export var movement_direction := 0 # -1 for up, 1 for down, 0 for not moving. Multiply by movement_speed to get direction
 var x_value : float
 

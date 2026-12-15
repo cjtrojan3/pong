@@ -2,7 +2,7 @@ extends Node
 
 @export var ball: RigidBody2D
 @export var paddle: CharacterBody2D
-@export var buffer: float = 25
+@export var buffer: float = 50
 
 func _physics_process(_delta: float) -> void:
 	if ball.position.y < paddle.position.y - buffer:

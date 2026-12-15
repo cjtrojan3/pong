@@ -8,6 +8,7 @@ size = Vector2(2028, 136)
 [node name="Border" type="Node2D" unique_id=238614459]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=986833125]
+collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1793848455]
 position = Vector2(1004, -58)
