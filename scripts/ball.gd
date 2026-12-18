@@ -1,16 +1,28 @@
 extends RigidBody2D
 
-@export var speed := 600
+@export var speed := 800
 @export var launch_max_y = 0.75
 @export var launch_min_y = -0.75
 
+var should_reset := false
+var start_position: Vector2
+
 func _ready() -> void:
-	#linear_velocity = Vector2(300, -400)
+	start_position = global_position
 	launch()
-	
-func _physics_process(_delta: float) -> void:
-	#print(linear_velocity.x)
-	
+
+# Called by the game manager. Only raises the flag; the move happens in _integrate_forces
+func reset() -> void:
+	should_reset = true
+
+# The safe place to move a RigidBody2D, because the physics engine is not overwriting it here
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if should_reset:
+		state.transform = Transform2D(0.0, start_position)
+		state.linear_velocity = Vector2.ZERO
+		should_reset = false
+
+func _physics_process(_delta: float) -> void:	
 	var normalized_linear_velocity = linear_velocity.normalized()
 	
 	# Too steep: widen x, but keep heading the same way (y is left alone)

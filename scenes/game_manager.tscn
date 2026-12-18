@@ -4,3 +4,7 @@
 
 [node name="GameManager" type="Node" unique_id=615731584]
 script = ExtResource("1_hwd4i")
+
+[node name="Timer" type="Timer" parent="." unique_id=2046860294]
+wait_time = 1.5
+one_shot = true
