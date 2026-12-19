@@ -1,6 +1,6 @@
 extends Node
 
-@onready var paddle: CharacterBody2D = $".."
+@export var paddle: Paddle
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed("ui_up"):

@@ -1,7 +1,7 @@
 extends Node
 
-@export var ball: RigidBody2D
-@export var paddle: CharacterBody2D
+@export var ball: Ball
+@export var paddle: Paddle
 @export var buffer: float = 50
 @export var ball_position_reactable = 200
 

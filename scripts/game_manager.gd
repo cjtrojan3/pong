@@ -1,35 +1,29 @@
 extends Node
 
-@export var player_score = 0
-@export var computer_score = 0
+signal goal_scored(scores: Array[int], scorer: Enums.Sides)
+signal game_reset()
+
 @onready var timer: Timer = $Timer
 
-signal goal_scored(player_score: int, computer_score: int, scorer_name: String)
-signal game_reset()
+# Indexed by Enums.Sides
+var scores: Array[int] = []
 
 # Guardrail: false while the pause after a point is running
 var round_active := true
 
 func _ready() -> void:
+	scores.resize(Enums.Sides.size())
 	timer.timeout.connect(_on_timer_timeout)
 
-# Player goal
-func _on_goal_zone_body_entered(_body: Node2D) -> void:
+func _on_goal_ball_entered(scoring_side: Enums.Sides) -> void:
 	if not round_active:
 		return
-	computer_score = computer_score + 1
-	end_round("Player 2")
+	scores[scoring_side] += 1
+	end_round(scoring_side)
 
-# Computer goal
-func _on_computer_goal_body_entered(_body: Node2D) -> void:
-	if not round_active:
-		return
-	player_score = player_score + 1
-	end_round("Player 1")
-
-func end_round(scorer: String) -> void:
+func end_round(scorer: Enums.Sides) -> void:
 	round_active = false
-	goal_scored.emit(player_score, computer_score, scorer)
+	goal_scored.emit(scores.duplicate(), scorer)
 	timer.start()
 
 func _on_timer_timeout() -> void:

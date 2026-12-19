@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dqcqdmc8mr88k" path="res://scripts/computer_movement.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://3wpq7nbhb7ac" path="res://scripts/score_label.gd" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://22ek2egfjx7n" path="res://scripts/goal_label.gd" id="8_goallbl"]
+[ext_resource type="Script" uid="uid://d5yy7sebxbfw" path="res://scripts/goal.gd" id="9_goal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk8hy"]
 size = Vector2(126.125, 567)
@@ -29,8 +30,9 @@ position = Vector2(-1002, 412)
 [node name="Paddle" parent="." unique_id=226658885 instance=ExtResource("3_sugp2")]
 position = Vector2(-500, 0)
 
-[node name="PlayerMovement" type="Node" parent="Paddle" unique_id=56558428]
+[node name="PlayerMovement" type="Node" parent="Paddle" unique_id=56558428 node_paths=PackedStringArray("paddle")]
 script = ExtResource("4_jyhfs")
+paddle = NodePath("..")
 
 [node name="Paddle2" parent="." unique_id=1736078162 instance=ExtResource("3_sugp2")]
 position = Vector2(500, 0)
@@ -40,19 +42,22 @@ script = ExtResource("5_tbgi4")
 ball = NodePath("../../Ball")
 paddle = NodePath("..")
 
-[node name="PlayerGoal" type="Area2D" parent="." unique_id=773928853]
+[node name="LeftGoal" type="Area2D" parent="." unique_id=773928853]
 position = Vector2(-624, 2)
 collision_layer = 4
+script = ExtResource("9_goal")
+scoring_side = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerGoal" unique_id=1154409879]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftGoal" unique_id=1154409879]
 position = Vector2(-35, 0)
 shape = SubResource("RectangleShape2D_fk8hy")
 
-[node name="ComputerGoal" type="Area2D" parent="." unique_id=365275745]
+[node name="RightGoal" type="Area2D" parent="." unique_id=365275745]
 position = Vector2(-624, 2)
 collision_layer = 4
+script = ExtResource("9_goal")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ComputerGoal" unique_id=1952081927]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightGoal" unique_id=1952081927]
 position = Vector2(1286, 1)
 shape = SubResource("RectangleShape2D_fk8hy")
 
@@ -93,5 +98,5 @@ script = ExtResource("8_goallbl")
 [connection signal="goal_scored" from="GameManager" to="Ball" method="reset"]
 [connection signal="goal_scored" from="GameManager" to="CanvasLayer/ScoreLabel" method="_on_game_manager_goal_scored"]
 [connection signal="goal_scored" from="GameManager" to="CanvasLayer/GoalLabel" method="_on_game_manager_goal_scored"]
-[connection signal="body_entered" from="PlayerGoal" to="GameManager" method="_on_goal_zone_body_entered"]
-[connection signal="body_entered" from="ComputerGoal" to="GameManager" method="_on_computer_goal_body_entered"]
+[connection signal="ball_entered" from="LeftGoal" to="GameManager" method="_on_goal_ball_entered"]
+[connection signal="ball_entered" from="RightGoal" to="GameManager" method="_on_goal_ball_entered"]

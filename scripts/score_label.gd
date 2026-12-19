@@ -5,5 +5,5 @@ extends Label
 func _ready() -> void:
 	text = "0 - 0"
 
-func _on_game_manager_goal_scored(player_score: int, computer_score: int, _scorer_name: String) -> void:
-	text = "%d - %d" % [player_score, computer_score]
+func _on_game_manager_goal_scored(scores: Array[int], _scorer: Enums.Sides) -> void:
+	text = "%d - %d" % [scores[Enums.Sides.LEFT], scores[Enums.Sides.RIGHT]]

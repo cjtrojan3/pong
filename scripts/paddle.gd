@@ -1,9 +1,12 @@
+class_name Paddle
 extends CharacterBody2D
 
 @export var movement_speed := 350
 @export var y_max := 180
 @export var y_min := -180
-@export var movement_direction := 0 # -1 for up, 1 for down, 0 for not moving. Multiply by movement_speed to get direction
+
+# Runtime state set by a controller: -1 up, 1 down, 0 still
+var movement_direction := 0
 var x_value : float
 
 func _ready() -> void:

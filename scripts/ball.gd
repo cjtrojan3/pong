@@ -1,3 +1,4 @@
+class_name Ball
 extends RigidBody2D
 
 @export var speed := 800
@@ -13,7 +14,7 @@ func _ready() -> void:
 
 # Called by the game manager. Only raises the flag; the move happens in _integrate_forces
 # Parameters match goal_scored but are unused; defaults let it also be called with none
-func reset(_player_score := 0, _computer_score := 0, _scorer := "") -> void:
+func reset(_scores: Array[int] = [], _scorer := Enums.Sides.LEFT) -> void:
 	should_reset = true
 
 # The safe place to move a RigidBody2D, because the physics engine is not overwriting it here
