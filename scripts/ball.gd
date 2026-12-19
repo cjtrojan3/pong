@@ -12,7 +12,8 @@ func _ready() -> void:
 	launch()
 
 # Called by the game manager. Only raises the flag; the move happens in _integrate_forces
-func reset() -> void:
+# Parameters match goal_scored but are unused; defaults let it also be called with none
+func reset(_player_score := 0, _computer_score := 0, _scorer := "") -> void:
 	should_reset = true
 
 # The safe place to move a RigidBody2D, because the physics engine is not overwriting it here

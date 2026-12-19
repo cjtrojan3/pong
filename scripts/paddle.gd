@@ -9,7 +9,7 @@ var x_value : float
 func _ready() -> void:
 	x_value = position.x
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	
 	# Only block movement that would push further past a limit
 	var blocked_at_top := movement_direction < 0 and position.y <= y_min
