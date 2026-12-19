@@ -18,24 +18,20 @@ func _on_goal_zone_body_entered(_body: Node2D) -> void:
 	if not round_active:
 		return
 	computer_score = computer_score + 1
-	end_round("Computer")
+	end_round("Player 2")
 
 # Computer goal
 func _on_computer_goal_body_entered(_body: Node2D) -> void:
 	if not round_active:
 		return
 	player_score = player_score + 1
-	end_round("Player")
+	end_round("Player 1")
 
 func end_round(scorer: String) -> void:
 	round_active = false
-	print_score()
 	goal_scored.emit(player_score, computer_score, scorer)
 	timer.start()
 
 func _on_timer_timeout() -> void:
 	round_active = true
 	game_reset.emit()
-
-func print_score() -> void:
-	print("Player score: %d - Computer score: %d" % [player_score, computer_score])

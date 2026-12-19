@@ -6,13 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://bkadht57160lf" path="res://scenes/paddle.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://cnys4ldshwf3q" path="res://scripts/player_movement.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dqcqdmc8mr88k" path="res://scripts/computer_movement.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://3wpq7nbhb7ac" path="res://scripts/score_label.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://22ek2egfjx7n" path="res://scripts/goal_label.gd" id="8_goallbl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fk8hy"]
 size = Vector2(126.125, 567)
 
 [node name="Main" type="Node2D" unique_id=1112967655]
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1248444666]
 
 [node name="GameManager" parent="." unique_id=615731584 instance=ExtResource("1_tefeu")]
 
@@ -56,7 +56,42 @@ collision_layer = 4
 position = Vector2(1286, 1)
 shape = SubResource("RectangleShape2D_fk8hy")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1248444666]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=648716397]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+script = ExtResource("7_o6xl0")
+
+[node name="GoalLabel" type="Label" parent="CanvasLayer" unique_id=468600561]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("8_goallbl")
+
 [connection signal="game_reset" from="GameManager" to="Ball" method="launch"]
+[connection signal="game_reset" from="GameManager" to="CanvasLayer/GoalLabel" method="_on_game_manager_game_reset"]
 [connection signal="goal_scored" from="GameManager" to="Ball" method="reset"]
+[connection signal="goal_scored" from="GameManager" to="CanvasLayer/ScoreLabel" method="_on_game_manager_goal_scored"]
+[connection signal="goal_scored" from="GameManager" to="CanvasLayer/GoalLabel" method="_on_game_manager_goal_scored"]
 [connection signal="body_entered" from="PlayerGoal" to="GameManager" method="_on_goal_zone_body_entered"]
 [connection signal="body_entered" from="ComputerGoal" to="GameManager" method="_on_computer_goal_body_entered"]
