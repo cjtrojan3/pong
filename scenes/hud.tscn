@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bqa86xutrh2oq"]
+
+[ext_resource type="Script" uid="uid://bedcejs83o2x3" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://3wpq7nbhb7ac" path="res://scripts/score_label.gd" id="2_score"]
+[ext_resource type="Script" uid="uid://22ek2egfjx7n" path="res://scripts/goal_label.gd" id="3_goallbl"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1248444666]
+script = ExtResource("1_hud")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=648716397]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+script = ExtResource("2_score")
+
+[node name="GoalLabel" type="Label" parent="." unique_id=468600561]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_goallbl")

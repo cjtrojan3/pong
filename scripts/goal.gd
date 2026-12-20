@@ -1,3 +1,4 @@
+class_name Goal
 extends Area2D
 
 signal ball_entered(scoring_side: Enums.Sides)
@@ -8,5 +9,6 @@ signal ball_entered(scoring_side: Enums.Sides)
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
-func _on_body_entered(_body: Node2D) -> void:
-	ball_entered.emit(scoring_side)
+func _on_body_entered(body: Node2D) -> void:
+	if body is Ball:
+		ball_entered.emit(scoring_side)

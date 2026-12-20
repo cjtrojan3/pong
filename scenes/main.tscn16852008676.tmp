@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://b821myv7hqira"]
+
+[ext_resource type="PackedScene" uid="uid://drmt7ytwtyjb4" path="res://scenes/border.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dn76emtcyx2ki" path="res://scenes/game_manager.tscn" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://scenes/ball.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bkadht57160lf" path="res://scenes/paddle.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://cnys4ldshwf3q" path="res://scripts/player_movement.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://dqcqdmc8mr88k" path="res://scripts/computer_movement.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://3wpq7nbhb7ac" path="res://scripts/score_label.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://22ek2egfjx7n" path="res://scripts/goal_label.gd" id="8_goallbl"]
+[ext_resource type="Script" uid="uid://d5yy7sebxbfw" path="res://scripts/goal.gd" id="9_goal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fk8hy"]
+size = Vector2(126.125, 567)
+
+[node name="Main" type="Node2D" unique_id=1112967655]
+
+[node name="GameManager" parent="." unique_id=615731584 instance=ExtResource("1_tefeu")]
+
+[node name="Border" parent="." unique_id=238614459 instance=ExtResource("1_o5qli")]
+position = Vector2(-1100, -292)
+
+[node name="Border2" parent="." unique_id=580755767 instance=ExtResource("1_o5qli")]
+position = Vector2(-1002, 412)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=701368420]
+
+[node name="Ball" parent="." unique_id=1772475051 instance=ExtResource("2_0wfyh")]
+
+[node name="Paddle" parent="." unique_id=226658885 instance=ExtResource("3_sugp2")]
+position = Vector2(-500, 0)
+
+[node name="PlayerMovement" type="Node" parent="Paddle" unique_id=56558428 node_paths=PackedStringArray("paddle")]
+script = ExtResource("4_jyhfs")
+paddle = NodePath("..")
+
+[node name="Paddle2" parent="." unique_id=1736078162 instance=ExtResource("3_sugp2")]
+position = Vector2(500, 0)
+
+[node name="ComputerMovement" type="Node" parent="Paddle2" unique_id=1432149575 node_paths=PackedStringArray("ball", "paddle")]
+script = ExtResource("5_tbgi4")
+ball = NodePath("../../Ball")
+paddle = NodePath("..")
+
+[node name="LeftGoal" type="Area2D" parent="." unique_id=773928853]
+position = Vector2(-624, 2)
+collision_layer = 4
+script = ExtResource("9_goal")
+scoring_side = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftGoal" unique_id=1154409879]
+position = Vector2(-35, 0)
+shape = SubResource("RectangleShape2D_fk8hy")
+
+[node name="RightGoal" type="Area2D" parent="." unique_id=365275745]
+position = Vector2(-624, 2)
+collision_layer = 4
+script = ExtResource("9_goal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightGoal" unique_id=1952081927]
+position = Vector2(1286, 1)
+shape = SubResource("RectangleShape2D_fk8hy")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1248444666]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=648716397]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+script = ExtResource("7_o6xl0")
+
+[node name="GoalLabel" type="Label" parent="CanvasLayer" unique_id=468600561]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("8_goallbl")
+
+[connection signal="goal_scored" from="GameManager" to="Ball" method="reset"]
+[connection signal="goal_scored" from="GameManager" to="CanvasLayer/ScoreLabel" method="_on_game_manager_goal_scored"]
+[connection signal="goal_scored" from="GameManager" to="CanvasLayer/GoalLabel" method="_on_game_manager_goal_scored"]
+[connection signal="round_started" from="GameManager" to="Ball" method="launch"]
+[connection signal="round_started" from="GameManager" to="CanvasLayer/GoalLabel" method="_on_game_manager_round_started"]
+[connection signal="ball_entered" from="LeftGoal" to="GameManager" method="_on_goal_ball_entered"]
+[connection signal="ball_entered" from="RightGoal" to="GameManager" method="_on_goal_ball_entered"]
