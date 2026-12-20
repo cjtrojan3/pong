@@ -1,6 +1,9 @@
 class_name Ball
 extends CharacterBody2D
 
+# Emitted on every paddle or wall bounce, for future effects (speed-up, shake, hit count)
+signal bounced(collider: Node2D)
+
 @export var speed := 800.0
 @export var launch_max_y := 0.75
 @export var launch_min_y := -0.75
@@ -8,6 +11,9 @@ extends CharacterBody2D
 @export var min_horizontal := 0.5
 
 var start_position: Vector2
+
+@onready var paddle_hit_sound: AudioStreamPlayer2D = $PaddleHitSound
+@onready var wall_hit_sound: AudioStreamPlayer2D = $WallHitSound
 
 func _ready() -> void:
 	start_position = global_position
@@ -24,6 +30,15 @@ func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	if collision:
 		velocity = _constrain_velocity(velocity.bounce(collision.get_normal()))
+		_on_bounce(collision.get_collider() as Node2D)
+
+# Goals are Area2Ds, so the only things the ball can collide with are paddles and borders
+func _on_bounce(collider: Node2D) -> void:
+	if collider is Paddle:
+		paddle_hit_sound.play()
+	else:
+		wall_hit_sound.play()
+	bounced.emit(collider)
 
 func _random_launch_direction() -> Vector2:
 	var x_direction: float = [-1.0, 1.0].pick_random()

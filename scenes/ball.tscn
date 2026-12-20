@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://f0utvxt0fri5" path="res://icon.svg" id="1_7s4qf"]
 [ext_resource type="Script" uid="uid://d1dp12o038rpt" path="res://scripts/ball.gd" id="1_cxlvu"]
+[ext_resource type="AudioStream" path="res://sounds/paddle_hit.wav" id="3_paddle"]
+[ext_resource type="AudioStream" path="res://sounds/wall_hit.wav" id="4_wall"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fk8hy"]
 radius = 46.043457
@@ -17,3 +19,11 @@ shape = SubResource("CircleShape2D_fk8hy")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=189974713]
 scale = Vector2(0.703125, 0.703125)
 texture = ExtResource("1_7s4qf")
+
+[node name="PaddleHitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_paddle")
+bus = &"SFX"
+
+[node name="WallHitSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_wall")
+bus = &"SFX"
